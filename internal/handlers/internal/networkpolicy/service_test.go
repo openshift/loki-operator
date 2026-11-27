@@ -14,7 +14,7 @@ import (
 	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/grafana/loki/operator/internal/manifests/storage"
+	"github.com/grafana-community/loki-operator/internal/manifests/storage"
 )
 
 var (
