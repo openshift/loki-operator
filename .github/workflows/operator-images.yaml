@@ -13,19 +13,20 @@ jobs:
   publish-grafana-operator:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "Dockerfile"
-      registry: "us-docker.pkg.dev"
-      organization: "grafanalabs-global/dockerhub-loki-prod-mirror"
-      image_name: "loki-operator"
+      registry: "ghcr.io"
+      organization: "grafana-community"
+      image_name: "loki-operator/operator"
       tag: "latest"
+      push: true
 
   publish-openshift-operator:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "Dockerfile"
@@ -33,11 +34,15 @@ jobs:
       organization: "openshift-logging"
       image_name: "loki-operator"
       tag: "latest"
+      push: true
+    secrets:
+      quay_username: ${{ secrets.QUAY_LOGGING_USERNAME }}
+      quay_password: ${{ secrets.QUAY_LOGGING_PASSWORD }}
 
   publish-openshift-bundle:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "bundle/openshift/bundle.Dockerfile"
@@ -45,11 +50,15 @@ jobs:
       organization: "openshift-logging"
       image_name: "loki-operator-bundle"
       tag: "latest"
+      push: true
+    secrets:
+      quay_username: ${{ secrets.QUAY_LOGGING_USERNAME }}
+      quay_password: ${{ secrets.QUAY_LOGGING_PASSWORD }}
 
   publish-openshift-size-calculator:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "calculator.Dockerfile"
@@ -57,11 +66,15 @@ jobs:
       organization: "openshift-logging"
       image_name: "storage-size-calculator"
       tag: "latest"
+      push: true
+    secrets:
+      quay_username: ${{ secrets.QUAY_LOGGING_USERNAME }}
+      quay_password: ${{ secrets.QUAY_LOGGING_PASSWORD }}
 
   publish-openshift-passthrough-gateway:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "passthrough-gateway.Dockerfile"
@@ -69,3 +82,7 @@ jobs:
       organization: "openshift-logging"
       image_name: "passthrough-gateway"
       tag: "latest"
+      push: true
+    secrets:
+      quay_username: ${{ secrets.QUAY_LOGGING_USERNAME }}
+      quay_password: ${{ secrets.QUAY_LOGGING_PASSWORD }}

@@ -65,7 +65,7 @@ const (
 	EnvRelatedImagePassthroughGateway = "RELATED_IMAGE_PASSTHROUGH_GATEWAY"
 
 	// DefaultContainerImage declares the default fallback for loki image.
-	DefaultContainerImage = "docker.io/grafana/loki:3.7.8"
+	DefaultContainerImage = "docker.io/grafana/loki:3.7.10"
 
 	// DefaultLokiStackGatewayImage declares the default image for lokiStack-gateway.
 	DefaultLokiStackGatewayImage = "quay.io/observatorium/api:latest"
@@ -469,7 +469,7 @@ func lokiServiceMonitorEndpoint(stackName, portName, serviceName, namespace stri
 					Key: corev1.TLSPrivateKeyKey,
 				},
 				// ServerName can be e.g. loki-distributor-http.openshift-logging.svc.cluster.local
-				ServerName: ptr.To(fqdn(serviceName, namespace)),
+				ServerName: new(fqdn(serviceName, namespace)),
 			},
 		}
 
@@ -506,7 +506,7 @@ func gatewayServiceMonitorEndpoint(gatewayName, portName, serviceName, namespace
 					},
 				},
 				// ServerName can be e.g. lokistack-dev-gateway-http.openshift-logging.svc.cluster.local
-				ServerName: ptr.To(fqdn(serviceName, namespace)),
+				ServerName: new(fqdn(serviceName, namespace)),
 			},
 		}
 
